@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macchina Gialla Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f0f0f0; margin: 0; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 12px; max-width: 500px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        #canvas-container { position: relative; margin-top: 15px; display: inline-block; max-width: 100%; }
+        canvas { max-width: 100%; height: auto; border-radius: 8px; cursor: crosshair; }
+        .result { margin-top: 15px; font-size: 1.2rem; font-weight: bold; padding: 10px; border-radius: 8px; }
+        .success { background: #d4edda; color: #155724; }
+        .danger { background: #f8d7da; color: #721c24; }
+        input[type="file"] { display: none; }
+        .btn { display: inline-block; padding: 12px 24px; background: #ffcc00; color: #000; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🟨 Macchina Gialla Detector</h2>
+        <p>Scatta una foto o caricane una, poi <b>tocca la carrozzeria</b> per verificare il giallo!</p>
+        
+        <label for="camera-input" class="btn">📸 Scatta o Scegli Foto</label>
+        <input type="file" id="camera-input" accept="image/*">
+
+        <div id="canvas-container">
+            <canvas id="photo-canvas"></canvas>
+        </div>
+
+        <div id="result-box"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
