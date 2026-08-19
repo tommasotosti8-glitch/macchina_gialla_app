@@ -21,10 +21,10 @@ app.add_middleware(
 )
 
 # --- PARAMETRI DELL'ELLISSE DI TOLLERANZA HSV (I tuoi valori calibrati) ---
-H0 = 30.0   # Centro del giallo in scala OpenCV (0-180)
-S0 = 180.0  # Centro della saturazione in scala OpenCV (0-255)
-A_H = 7.0   # Semi-asse orizzontale (tolleranza sulla Tonalità/Hue)
-B_S = 70.0  # Semi-asse verticale (tolleranza sulla Saturazione)
+H0 = 26.0   # Centro del giallo in scala OpenCV (0-180)
+S0 = 200.0  # Centro della saturazione in scala OpenCV (0-255)
+A_H = 8.0   # Semi-asse orizzontale (tolleranza sulla Tonalità/Hue)
+B_S = 80.0  # Semi-asse verticale (tolleranza sulla Saturazione)
 
 # Serviamo la cartella static per l'interfaccia frontend HTML/JS
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -62,7 +62,7 @@ async def check_yellow(
     hsv_img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 
     # 3. Estrazione di una Regione di Interesse (ROI) di 10x10 pixel attorno a (x, y)
-    roi_radius = 5
+    roi_radius = 15
     y1, y2 = max(0, y - roi_radius), min(img_h, y + roi_radius + 1)
     x1, x2 = max(0, x - roi_radius), min(img_w, x + roi_radius + 1)
 
